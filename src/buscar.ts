@@ -22,5 +22,5 @@ export async function buscar(ai: Ai, pregunta: string) {
   return documentos
     .map((d, i) => ({ ...d, puntaje: similitud(vectorPregunta, vectores[i]) }))
     .sort((a, b) => b.puntaje - a.puntaje)   // de mayor a menor
-    .slice(0, 2)                             // los 2 primeros
+    .slice(0, 3)                             // los 2 primeros
 }
