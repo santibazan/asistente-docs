@@ -1,29 +1,25 @@
-# Asistente de documentos con IA
+# Asistente de normativa argentina con IA
 
-API serverless que responde preguntas sobre energía solar usando solo documentos propios, y muestra las fuentes.
+API serverless que responde preguntas sobre la Ley 24.240 de Defensa del Consumidor, usando solo el texto oficial y citando el artículo.
 
-**Demo:** https://asistente-docs.santiagobazan.workers.dev/preguntar?q=Cuanto%20duran%20los%20paneles
+**Demo:** https://asistente-docs.santiagobazan.workers.dev/preguntar?q=Cuanto%20dura%20la%20garantia%20de%20un%20celular%20usado
 
 ## Cómo funciona
 
-1. Convierte la pregunta y los documentos en embeddings.
-2. Busca los 2 documentos más parecidos (similitud coseno).
-3. Un LLM responde usando solo esos textos y cita la fuente.
+1. Convierte la pregunta y los artículos en embeddings.
+2. Busca los 3 artículos más parecidos (similitud coseno).
+3. Un LLM responde usando solo esos artículos, cita la fuente y avisa si no encuentra la respuesta.
 
 ## Tecnologías
 
 TypeScript, Cloudflare Workers y Workers AI (bge-m3 y Gemma 4)
 
-## Correrlo en tu compu
+## Límites
 
-```bash
-npm install
-npm install --global cf
-cf auth login
-cf dev
-```
+- Incluye 6 artículos, copiados del texto oficial en diciembre de 2026.
+- La IA puede equivocarse. No reemplaza a un abogado.
 
 ## Próximos pasos
 
 - Guardar los embeddings en Vectorize
-- Subir documentos propios
+- Controlar automáticamente si una norma cambió

@@ -27,19 +27,20 @@ export default {
         messages: [
           {
             role: "system",
-            content: `Respondé en español, en pocas palabras, usando SOLO estos documentos. Al final poné el número del documento que usaste, por ejemplo [1]. Si la respuesta no está, decí "No tengo esa información".\n\n${contexto}`,
+            content: `Sos un asistente de normativa argentina. Respondé en español claro, usando SOLO estos artículos de la Ley 24.240. Citá el artículo que usaste, por ejemplo (Art. 11). Si la respuesta no está, decí "No encontré eso en la normativa cargada".\n\n${contexto}`,
           },
           { role: "user", content: pregunta },
         ],
         chat_template_kwargs: { enable_thinking: false },
       });
-
       return Response.json({
         respuesta: resultado.choices[0].message.content,
         fuentes: encontrados.map((d) => ({
           titulo: d.titulo,
           puntaje: d.puntaje,
+          url: d.url,
         })),
+        aviso: "Información general. No reemplaza a un abogado.",
       });
     }
     return Response.json({ error: "No encontrado" }, { status: 404 });
